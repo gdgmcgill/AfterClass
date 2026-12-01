@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { FreshnessStamp } from '@/components/FreshnessStamp';
 import { getFreshness } from '@/lib/freshness';
+import { formatOpeningHours } from '@/lib/opening-hours';
 import { formatPriceRange } from '@/lib/price';
 import { samplePlaces } from '@/lib/sample-places';
 
@@ -29,6 +30,7 @@ async function PlaceDetails({ params }: PlacePageProps) {
   await connection();
 
   const freshness = getFreshness(place);
+  const hourLines = formatOpeningHours(place.openingHours ?? []);
 
   return (
     <div>
@@ -40,9 +42,9 @@ async function PlaceDetails({ params }: PlacePageProps) {
       <p>{place.distanceKm !== null ? `${place.distanceKm} km` : 'Distance not available'}</p>
 
       <h2>Opening hours</h2>
-      {place.openingHours ? (
+      {hourLines.length > 0 ? (
         <ul>
-          {place.openingHours.map((line) => (
+          {hourLines.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
