@@ -3,8 +3,8 @@ import type { Place } from '@/lib/place';
 import { getFreshness } from '@/lib/freshness';
 import { FreshnessStamp } from '@/components/FreshnessStamp';
 import { zineDisplay, zineMono } from '@/lib/fonts';
+import { describePriceRange, formatPriceRange, type PriceRange } from '@/lib/price';
 
-// Average walking speed of about 5 km/h, so roughly 12 minutes per km.
 const WALK_MINUTES_PER_KM = 12;
 
 type PlaceCardProps = {
@@ -20,7 +20,6 @@ export function PlaceCard({ place }: PlaceCardProps) {
       className={`${zineDisplay.className} block border-2 border-[#F3EEE3] bg-[#070D1C] p-4 text-[#F3EEE3] shadow-[6px_6px_0_#ED1B2F] transition-[translate,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0_#ED1B2F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ED1B2F]`}
     >
       <div className="relative">
-        {/* Striped block stands in for the photo until places have images */}
         <div
           aria-hidden="true"
           className="h-28 border-2 border-[#F3EEE3] bg-[repeating-linear-gradient(-45deg,#131C33_0_8px,#0C1428_8px_16px)]"
@@ -36,7 +35,7 @@ export function PlaceCard({ place }: PlaceCardProps) {
           <ZineName name={place.name} />
         </h3>
         <div className="flex flex-wrap items-center gap-2 text-[15px] font-bold">
-          <PriceChip priceLevel={place.priceLevel} />
+          <PriceChip priceMin={place.priceMin} priceMax={place.priceMax} />
           <DistanceChips distanceKm={place.distanceKm} />
         </div>
         {place.address !== null && (
@@ -52,7 +51,6 @@ export function PlaceCard({ place }: PlaceCardProps) {
   );
 }
 
-// Prints the name with its last word in McGill red, like the flyer headline.
 function ZineName({ name }: { name: string }) {
   const words = name.trim().split(/\s+/);
   if (words.length < 2) {
@@ -66,14 +64,15 @@ function ZineName({ name }: { name: string }) {
   );
 }
 
-function PriceChip({ priceLevel }: { priceLevel: Place['priceLevel'] }) {
-  if (priceLevel === null) {
+function PriceChip(price: PriceRange) {
+  const label = formatPriceRange(price);
+  if (label === null) {
     return <span className="border-2 border-[#8E97AE] px-2.5 py-1 text-[#BFC5D3]">No price info</span>;
   }
   return (
     <span className="bg-[#F3EEE3] px-2.5 py-1.5 text-[#070D1C]">
-      <span aria-hidden="true">{'$'.repeat(priceLevel)}</span>
-      <span className="sr-only">Price level {priceLevel} of 4</span>
+      <span aria-hidden="true">{label}</span>
+      <span className="sr-only">{describePriceRange(price)}</span>
     </span>
   );
 }
