@@ -1,59 +1,71 @@
-import type { Place } from "@/lib/place";
+import type { OpeningPeriod, Place, Weekday } from "@/lib/place";
 
-// Fake places for building the UI before real data exists. Not real businesses.
+function periods(firstDay: Weekday, lastDay: Weekday, opensAt: string, closesAt: string): OpeningPeriod[] {
+  const days: OpeningPeriod[] = [];
+  for (let day = firstDay; day <= lastDay; day += 1) {
+    days.push({ weekday: day as Weekday, opensAt, closesAt });
+  }
+  return days;
+}
+
 export const samplePlaces: Place[] = [
-   {
+  {
     id: 'coffee-cafe',
     name: 'Coffee Café',
     category: 'Café',
-    priceLevel: 1,
-    address: '123 Fake Road, Montreal',
+    priceMin: 4,
+    priceMax: 8,
+    address: '123 Mango Road, Montreal',
     distanceKm: 0.8,
-    openingHours: ['Mon–Fri 7:00 a.m.–7:00 p.m.', 'Sat–Sun 9:00 a.m.–5:00 p.m.'],
+    openingHours: [...periods(1, 5, '07:00', '19:00'), ...periods(6, 7, '09:00', '17:00')],
     sourceUrl: 'https://example.com/coffee-cafe',
-    lastConfirmedDate: '2026-11-10', // verified
+    lastConfirmedDate: '2026-11-10',
   },
   {
     id: 'blues-pub',
     name: 'Blues Pub',
     category: 'Bar',
-    priceLevel: 2,
-    address: '456 Fake Avenue, Montreal',
+    priceMin: 0,
+    priceMax: 0,
+    address: '456 Apple Avenue, Montreal',
     distanceKm: 0.5,
-    openingHours: ['Fri 4:00 p.m.–11:00 p.m.'],
+    openingHours: periods(5, 5, '16:00', '23:00'),
     sourceUrl: null,
-    lastConfirmedDate: '2026-10-10', // stale
+    lastConfirmedDate: '2026-10-10',
   },
   {
     id: 'gurts-cafe',
     name: 'Gurts Café',
     category: 'Café',
-    priceLevel: 1,
-    address: '789 Pretend Street, Montreal',
+    priceMin: 12,
+    priceMax: 20,
+    address: '789 Cherry Street, Montreal',
     distanceKm: 1.2,
-    openingHours: ['Mon–Sun 11:00 a.m.–10:00 p.m.'],
+    openingHours: [...periods(2, 7, '11:00', '14:00'), ...periods(2, 7, '17:00', '22:00')],
     sourceUrl: 'https://example.com/gurts-cafe',
-    lastConfirmedDate: '2026-11-11', // verified
+    lastConfirmedDate: '2026-11-11',
   },
   {
     id: 'laser-zone',
     name: 'Laser Zone',
     category: 'Laser Tag',
-    priceLevel: 2,
-    address: '321 Imaginary Boulevard, Montreal',
+    priceMin: 25,
+    priceMax: null,
+    address: '321 Banana Boulevard, Montreal',
     distanceKm: 4.3,
-    openingHours: null, // missing hours
+    openingHours: null,
     sourceUrl: 'https://example.com/laser-zone',
-    lastConfirmedDate: '2026-11-09', // verified
+    lastConfirmedDate: '2026-11-09',
   },
   {
     id: 'night-pulse',
     name: 'Night Pulse',
     category: 'Club',
-    priceLevel: 3,
-    address: '654 Made-Up Street, Montreal',
+    priceMin: 15,
+    priceMax: 40,
+    address: '654 Peach Street, Montreal',
     distanceKm: 1.9,
-    openingHours: ['Thu–Sat 10:00 p.m.–3:00 a.m.'],
+    openingHours: [...periods(4, 6, '22:00', '24:00'), ...periods(5, 7, '00:00', '03:00')],
     sourceUrl: 'https://example.com/night-pulse',
     lastConfirmedDate: '2026-08-20',
   },
@@ -61,22 +73,24 @@ export const samplePlaces: Place[] = [
     id: 'brush-and-canvas',
     name: 'Brush and Canvas Painting Studio for Beginners and Curious Minds',
     category: 'Painting Studio',
-    priceLevel: 3,
-    address: '987 Example Avenue, Montreal',
+    priceMin: 35,
+    priceMax: 35,
+    address: '987 Plum Avenue, Montreal',
     distanceKm: 2.7,
-    openingHours: ['Tue–Thu 6:00 p.m.–9:00 p.m.', 'Sat 10:00 a.m.–4:00 p.m.'],
+    openingHours: [...periods(2, 4, '18:00', '21:00'), ...periods(6, 6, '10:00', '16:00')],
     sourceUrl: 'https://example.com/brush-and-canvas',
-    lastConfirmedDate: '2026-11-12', // verified, long name to test overflow
+    lastConfirmedDate: '2026-11-12',
   },
   {
     id: 'dragon-kung-fu',
     name: 'Dragon Kung Fu Studio',
     category: 'Kung Fu Studio',
-    priceLevel: null,
-    address: '147 Sample Road, Montreal',
+    priceMin: null,
+    priceMax: null,
+    address: '147 Kiwi Road, Montreal',
     distanceKm: null,
     openingHours: null,
     sourceUrl: null,
-    lastConfirmedDate: null, // never confirmed, lots of missing fields
+    lastConfirmedDate: null,
   },
 ];
