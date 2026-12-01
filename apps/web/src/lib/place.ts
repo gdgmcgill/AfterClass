@@ -14,7 +14,7 @@ export type Place = {
     priceMax: number | null;
     address: string | null;
     distanceKm: number | null;
-    openingHours: string[] | null;
+    openingHours: OpeningPeriod[] | null;
     sourceUrl: string | null;
     lastConfirmedDate: string | null;
 };
