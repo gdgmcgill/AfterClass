@@ -20,27 +20,39 @@ export type Database = {
           category: string
           created_at: string
           id: string
+          last_confirmed_date: string | null
           latitude: number
           longitude: number
           name: string
+          price_max: number | null
+          price_min: number | null
+          source_url: string | null
         }
         Insert: {
           address: string
           category: string
           created_at?: string
           id?: string
+          last_confirmed_date?: string | null
           latitude: number
           longitude: number
           name: string
+          price_max?: number | null
+          price_min?: number | null
+          source_url?: string | null
         }
         Update: {
           address?: string
           category?: string
           created_at?: string
           id?: string
+          last_confirmed_date?: string | null
           latitude?: number
           longitude?: number
           name?: string
+          price_max?: number | null
+          price_min?: number | null
+          source_url?: string | null
         }
         Relationships: []
       }
