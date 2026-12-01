@@ -14,6 +14,35 @@ export type Database = {
   }
   public: {
     Tables: {
+      venue_hours: {
+        Row: {
+          closes_at: string
+          opens_at: string
+          venue_id: string
+          weekday: number
+        }
+        Insert: {
+          closes_at: string
+          opens_at: string
+          venue_id: string
+          weekday: number
+        }
+        Update: {
+          closes_at?: string
+          opens_at?: string
+          venue_id?: string
+          weekday?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venue_hours_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       venues: {
         Row: {
           address: string
