@@ -1,7 +1,4 @@
-// Shared expiry logic for every card that has a start and end date
-// (events, promotions, ...).
-
-// Something ending within this window shows as a warning (yellow).
+// Something ending within a day shows as a warning (yellow).
 const WARNING_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 // The values match the Badge variants, so the result can be passed straight to <Badge variant={...}>.

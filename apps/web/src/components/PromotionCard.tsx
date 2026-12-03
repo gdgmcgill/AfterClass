@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Promotion } from "@/lib/promotion/Promotion";
 import { checkIfExpired } from "@/lib/status/expiry";
 import { zineDisplay, zineMono } from "@/lib/fonts";
-import { ExpiryStamp} from "./ExpiryStamp";
+import { ExpiryStamp, type StampStatus } from "./ExpiryStamp";
 
 interface PromotionCardProps {
   promotion: Promotion;
@@ -30,9 +30,8 @@ export function PromotionCard({ promotion }: PromotionCardProps) {
   const status = checkIfExpired(promotion.startDate, promotion.endDate);
   const hasDates = Boolean(promotion.startDate || promotion.endDate);
   // With no dates, "Ends soon" would be misleading, so say the promotion is still to come.
-  const statusLabel = !hasDates && status === "warning"
-    ? "Coming soon"
-    : { success: "Active", warning: "Ends soon", error: "Expired" }[status];
+  const stampStatus: StampStatus = hasDates ? status : "neutral";
+  const statusLabel = { neutral: "Coming soon", success: "Active", warning: "Ends soon", error: "Expired" }[stampStatus];
   const restrictions = promotion.restrictions?.filter((r) => r.trim()) ?? [];
 
   return (
@@ -46,7 +45,7 @@ export function PromotionCard({ promotion }: PromotionCardProps) {
           aria-hidden="true"
           className="h-28 border-2 border-[#F3EEE3] bg-[repeating-linear-gradient(-45deg,#131C33_0_8px,#0C1428_8px_16px)]"
         />
-        <ExpiryStamp status={status} label={statusLabel} className="absolute -bottom-4 -right-1.5" />
+        <ExpiryStamp status={stampStatus} label={statusLabel} className="absolute -bottom-4 -right-1.5" />
       </div>
 
       <div className="mt-8 flex flex-col gap-3">

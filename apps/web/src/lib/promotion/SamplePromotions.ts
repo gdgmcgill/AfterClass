@@ -7,8 +7,8 @@ export const samplePromotions: Promotion[] = [
 	{
 		id: "promotion-1",
 		offerText: "Spring Offer",
-		startDate: new Date("2026-12-01T01:00:00.000Z"),
-		endDate: new Date("2026-12-01T02:00:00.000Z"),
+		startDate: new Date("2026-12-04T01:00:00.000Z"),
+		endDate: new Date("2026-12-04T02:00:00.000Z"),
 		place: samplePlaces[0]
 	},
 	{
@@ -21,8 +21,8 @@ export const samplePromotions: Promotion[] = [
 	{
 		id: "promotion-3",
 		offerText: "Member Benefit",
-		startDate: new Date("2026-11-27T00:00:00.000Z"),
-		endDate: new Date("2026-11-27T00:00:00.000Z"),
+		startDate: new Date("2026-04-27T00:00:00.000Z"),
+		endDate: new Date("2026-04-27T00:00:00.000Z"),
 		restrictions: ["18+", "Id Required", "McGill Student"]
 	},
 	{ id: "promotion-4" },

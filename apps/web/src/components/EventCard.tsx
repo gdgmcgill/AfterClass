@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Event } from "@/lib/event/Event";
 import { checkIfExpired } from "@/lib/status/expiry";
 import { zineDisplay, zineMono } from "@/lib/fonts";
-import { ExpiryStamp} from "@/components/ExpiryStamp";
+import { ExpiryStamp, type StampStatus } from "@/components/ExpiryStamp";
 
 
 interface EventCardProps {
@@ -46,9 +46,8 @@ export function EventCard({event}: EventCardProps){
   const price = formatPrice(event.price)
   const status = checkIfExpired(event.startTime, event.endTime)
   // With no date, "Ends soon" would be misleading, so say the event is still to come.
-  const statusLabel = !event.startTime && !event.endTime && status === "warning"
-    ? "Coming soon"
-    : { success: "Upcoming", warning: "Ends soon", error: "Expired" }[status]
+  const stampStatus: StampStatus = !event.startTime && !event.endTime ? "neutral" : status
+  const statusLabel = { neutral: "Coming soon", success: "Upcoming", warning: "Ends soon", error: "Expired" }[stampStatus]
 
   return (
     <Link
@@ -61,7 +60,7 @@ export function EventCard({event}: EventCardProps){
           aria-hidden="true"
           className="h-28 border-2 border-[#F3EEE3] bg-[repeating-linear-gradient(-45deg,#131C33_0_8px,#0C1428_8px_16px)]"
         />
-        <ExpiryStamp status={status} label={statusLabel} className="absolute -bottom-4 -right-1.5" />
+        <ExpiryStamp status={stampStatus} label={statusLabel} className="absolute -bottom-4 -right-1.5" />
       </div>
 
       <div className="mt-8 flex flex-col gap-3">
