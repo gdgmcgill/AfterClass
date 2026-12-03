@@ -21,6 +21,7 @@ export type Database = {
           venue_id: string
           weekday: number
         }
+        ComputedFields: never
         Insert: {
           closes_at: string
           opens_at: string
@@ -57,6 +58,7 @@ export type Database = {
           price_min: number | null
           source_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           category: string
