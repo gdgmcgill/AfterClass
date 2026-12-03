@@ -1,4 +1,4 @@
-import type { Place } from "@/lib/place";
+import type { Place } from "@/lib/place/place";
 
 // Fake places for building the UI before real data exists. Not real businesses.
 export const samplePlaces: Place[] = [

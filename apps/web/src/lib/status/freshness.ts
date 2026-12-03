@@ -1,4 +1,4 @@
-import type { Place } from '@/lib/place';
+import type { Place } from '@/lib/place/place';
 
 // A place counts as verified if someone confirmed it within this many days.
 // Temporary value: the real rule will come later from the data side.
