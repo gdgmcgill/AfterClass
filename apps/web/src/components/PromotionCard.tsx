@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Promotion } from "@/lib/promotion/Promotion";
-import { checkIfExpired, type ExpiryStatus } from "@/lib/expiry";
+import { checkIfExpired } from "@/lib/status/expiry";
 import { zineDisplay, zineMono } from "@/lib/fonts";
+import { ExpiryStamp} from "./ExpiryStamp";
 
 interface PromotionCardProps {
   promotion: Promotion;
@@ -45,7 +46,7 @@ export function PromotionCard({ promotion }: PromotionCardProps) {
           aria-hidden="true"
           className="h-28 border-2 border-[#F3EEE3] bg-[repeating-linear-gradient(-45deg,#131C33_0_8px,#0C1428_8px_16px)]"
         />
-        <StatusStamp status={status} label={statusLabel} />
+        <ExpiryStamp status={status} label={statusLabel} className="absolute -bottom-4 -right-1.5" />
       </div>
 
       <div className="mt-8 flex flex-col gap-3">
@@ -111,24 +112,6 @@ function DateRow({ label, date }: { label: string; date: Date }) {
         <span>{dayFormat.format(date)}</span>
         <span>{timeFormat.format(date)}</span>
       </dd>
-    </div>
-  );
-}
-
-// Same look as FreshnessStamp, with the expiry statuses.
-function StatusStamp({ status, label }: { status: ExpiryStatus; label: string }) {
-  const look = {
-    success: "border-solid border-[#F3EEE3]",
-    warning: "border-dashed border-[#F7C25A] text-[#F7C25A]",
-    error: "border-dashed border-[#FF5A69] text-[#FF5A69]",
-  }[status];
-  const mark = { success: "✓", warning: "!", error: "×" }[status];
-
-  return (
-    <div
-      className={`${zineMono.className} absolute -bottom-4 -right-1.5 inline-block -rotate-[8deg] border-[3px] bg-[#070D1C] px-2.5 py-1.5 text-[13px] font-bold uppercase ${look}`}
-    >
-      <span aria-hidden="true">{mark}</span> {label}
     </div>
   );
 }

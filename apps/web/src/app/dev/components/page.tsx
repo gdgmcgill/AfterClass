@@ -2,11 +2,11 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { PlaceCard } from '@/components/PlaceCard';
-import { samplePlaces } from '@/lib/sample-places';
+import { samplePlaces } from '@/lib/place/sample-places';
 import EventCard from '@/components/EventCard';
 import PromotionCard from '@/components/PromotionCard';
-import { fakeEvents } from '@/lib/event/SampleEvents';
-import { fakePromotions } from '@/lib/promotion/SamplePromotions';
+import { sampleEvents } from '@/lib/event/SampleEvents';
+import { samplePromotions } from '@/lib/promotion/SamplePromotions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -69,7 +69,7 @@ async function SampleEventCards() {
     notFound();
   }
 
-  return fakeEvents.map((event) => <EventCard key={event.id} event={event} />);
+  return sampleEvents.map((event) => <EventCard key={event.id} event={event} />);
 }
 
 async function SamplePromotionCards() {
@@ -80,7 +80,7 @@ async function SamplePromotionCards() {
     notFound();
   }
 
-  return fakePromotions.map((promotion) => <PromotionCard key={promotion.id} promotion={promotion} />);
+  return samplePromotions.map((promotion) => <PromotionCard key={promotion.id} promotion={promotion} />);
 }
 
 function UiComponents() {

@@ -1,9 +1,9 @@
-import { samplePlaces } from "../sample-places";
+import { samplePlaces } from "../place/sample-places";
 import { Promotion } from "./Promotion";
 
 const referenceDate = Date.UTC;
 
-export const fakePromotions: Promotion[] = [
+export const samplePromotions: Promotion[] = [
 	{
 		id: "promotion-1",
 		offerText: "Spring Offer",

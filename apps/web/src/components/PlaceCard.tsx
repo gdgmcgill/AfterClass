@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import type { Place } from '@/lib/place';
-import { getFreshness } from '@/lib/freshness';
+import type { Place } from '@/lib/place/place';
+import { getFreshness } from '@/lib/status/freshness';
 import { FreshnessStamp } from '@/components/FreshnessStamp';
 import { zineDisplay, zineMono } from '@/lib/fonts';
 

@@ -1,9 +1,9 @@
-import { samplePlaces } from "../sample-places";
+import { samplePlaces } from "../place/sample-places";
 import { Event } from "./Event";
 
 const referenceDate = Date.UTC;
 
-export const fakeEvents: Event[] = [
+export const sampleEvents: Event[] = [
 	{
 		id: "event-1",
 		title: "Community Meetup",
