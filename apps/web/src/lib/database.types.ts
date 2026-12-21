@@ -14,33 +14,76 @@ export type Database = {
   }
   public: {
     Tables: {
+      venue_hours: {
+        Row: {
+          closes_at: string
+          opens_at: string
+          venue_id: string
+          weekday: number
+        }
+        ComputedFields: never
+        Insert: {
+          closes_at: string
+          opens_at: string
+          venue_id: string
+          weekday: number
+        }
+        Update: {
+          closes_at?: string
+          opens_at?: string
+          venue_id?: string
+          weekday?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "venue_hours_venue_id_fkey"
+            columns: ["venue_id"]
+            isOneToOne: false
+            referencedRelation: "venues"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       venues: {
         Row: {
           address: string
           category: string
           created_at: string
           id: string
+          last_confirmed_date: string | null
           latitude: number
           longitude: number
           name: string
+          price_max: number | null
+          price_min: number | null
+          source_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address: string
           category: string
           created_at?: string
           id?: string
+          last_confirmed_date?: string | null
           latitude: number
           longitude: number
           name: string
+          price_max?: number | null
+          price_min?: number | null
+          source_url?: string | null
         }
         Update: {
           address?: string
           category?: string
           created_at?: string
           id?: string
+          last_confirmed_date?: string | null
           latitude?: number
           longitude?: number
           name?: string
+          price_max?: number | null
+          price_min?: number | null
+          source_url?: string | null
         }
         Relationships: []
       }
