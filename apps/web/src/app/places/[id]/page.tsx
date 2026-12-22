@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { FreshnessStamp } from '@/components/FreshnessStamp';
 import { getFreshness } from '@/lib/status/freshness';
+import { samplePlaces } from '@/lib/place/sample-places';
+import { getFreshness } from '@/lib/status/freshness';
 import { formatOpeningHours } from '@/lib/opening-hours';
 import { formatPriceRange } from '@/lib/price';
 import { samplePlaces } from '@/lib/place/sample-places';
