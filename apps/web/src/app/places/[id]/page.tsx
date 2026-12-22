@@ -2,10 +2,10 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { FreshnessStamp } from '@/components/FreshnessStamp';
-import { getFreshness } from '@/lib/freshness';
+import { getFreshness } from '@/lib/status/freshness';
 import { formatOpeningHours } from '@/lib/opening-hours';
 import { formatPriceRange } from '@/lib/price';
-import { samplePlaces } from '@/lib/sample-places';
+import { samplePlaces } from '@/lib/place/sample-places';
 
 type PlacePageProps = {
   params: Promise<{ id: string }>;
