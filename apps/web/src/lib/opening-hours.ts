@@ -1,4 +1,4 @@
-import type { OpeningPeriod, Weekday } from '@/lib/place';
+import type { OpeningPeriod, Weekday } from '@/lib/place/place';
 
 const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
 const WEEKDAYS: Weekday[] = [1, 2, 3, 4, 5, 6, 7];
