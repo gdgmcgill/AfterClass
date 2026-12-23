@@ -1,4 +1,4 @@
-import type { OpeningPeriod, Place, Weekday } from "@/lib/place";
+import type { OpeningPeriod, Place, Weekday } from "@/lib/place/place";
 
 function periods(firstDay: Weekday, lastDay: Weekday, opensAt: string, closesAt: string): OpeningPeriod[] {
   const days: OpeningPeriod[] = [];

@@ -1,5 +1,5 @@
 import { zineMono } from '@/lib/fonts';
-import type { Freshness } from '@/lib/freshness';
+import type { Freshness } from '@/lib/status/freshness';
 
 type FreshnessStampProps = {
   freshness: Freshness;
