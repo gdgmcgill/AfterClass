@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Event } from "@/lib/event/Event";
+import type { Event } from "@/lib/event/event";
 import { checkIfExpired } from "@/lib/status/expiry";
 import { zineDisplay, zineMono } from "@/lib/fonts";
 import { ExpiryStamp, type StampStatus } from "@/components/ExpiryStamp";

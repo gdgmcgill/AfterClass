@@ -5,8 +5,8 @@ import { PlaceCard } from '@/components/PlaceCard';
 import { samplePlaces } from '@/lib/place/sample-places';
 import EventCard from '@/components/EventCard';
 import PromotionCard from '@/components/PromotionCard';
-import { sampleEvents } from '@/lib/event/SampleEvents';
-import { samplePromotions } from '@/lib/promotion/SamplePromotions';
+import { sampleEvents } from '@/lib/event/sample-events';
+import { samplePromotions } from '@/lib/promotion/sample-promotions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {

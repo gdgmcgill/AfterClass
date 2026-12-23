@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Promotion } from "@/lib/promotion/Promotion";
+import type { Promotion } from "@/lib/promotion/promotion";
 import { checkIfExpired } from "@/lib/status/expiry";
 import { zineDisplay, zineMono } from "@/lib/fonts";
 import { ExpiryStamp, type StampStatus } from "./ExpiryStamp";

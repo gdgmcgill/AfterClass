@@ -1,5 +1,5 @@
 import { samplePlaces } from "../place/sample-places";
-import { Event } from "./Event";
+import { Event } from "./event";
 
 const now = new Date();
 
