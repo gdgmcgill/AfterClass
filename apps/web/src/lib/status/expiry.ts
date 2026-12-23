@@ -1,6 +1,9 @@
 // How close (before a start or an end) counts as "soon".
 const SOON_WINDOW_MS = 24 * 60 * 60 * 1000;
 
+// With a start but no end, how long after the start it stops showing as "Started" and counts as expired.
+const STARTED_MAX_MS = 7 * 24 * 60 * 60 * 1000;
+
 export type ExpiryStatus = "success" | "warning" | "error";
 
 export type Expiry = {
@@ -32,7 +35,8 @@ export function checkIfExpired(start?: Date, end?: Date, now = new Date()): Expi
     const msToStart = start.getTime() - today;
     if (msToStart > SOON_WINDOW_MS) return { status: "success", label: "Upcoming" };
     if (msToStart > 0) return { status: "warning", label: "Starts soon" };
-    return { status: "warning", label: "Started" };
+    if (-msToStart <= STARTED_MAX_MS) return { status: "warning", label: "Started" };
+    return { status: "error", label: "Expired" };
   }
 
   // Case: End but no start
