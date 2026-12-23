@@ -1,33 +1,48 @@
-// Something ending within a day shows as a warning (yellow).
-const WARNING_WINDOW_MS = 24 * 60 * 60 * 1000;
+// How close (before a start or an end) counts as "soon".
+const SOON_WINDOW_MS = 24 * 60 * 60 * 1000;
 
-// The values match the Badge variants, so the result can be passed straight to <Badge variant={...}>.
 export type ExpiryStatus = "success" | "warning" | "error";
 
-// Compares the end date with the current time.
-// green (success) = still going, yellow (warning) = ends soon, red (error) = expired.
-// Without an end date, it ends at 23:59 on its start date.
-// Without either date, it ends at 23:59 today.
-export function checkIfExpired(
-  start?: Date,
-  end?: Date,
-): ExpiryStatus {
-  const now = new Date()
-  let effectiveEnd;
-  if (end instanceof Date) {
-    effectiveEnd = new Date(end);
-  }
-  else if (start instanceof Date) {
-    effectiveEnd = new Date(start);
-    effectiveEnd.setHours(23, 59, 59, 999);
-  } else {
-    effectiveEnd = new Date(now);
-    effectiveEnd.setHours(23, 59, 59, 999);
+export type Expiry = {
+  status: ExpiryStatus | "neutral";
+  label: string;
+};
+
+// Only the dates we actually have are used; a missing date is never assumed.
+// green (success) = not started yet
+// yellow (warning) = starts within a day, has started, or ends within a day
+// red (error) = ended
+// white (neutral) = no dates at all
+export function checkIfExpired(start?: Date, end?: Date, now = new Date()): Expiry {
+  const today = now.getTime();
+
+  // Base case: Start and end
+  if (start && end) {
+    const msToStart = start.getTime() - today;
+    const msToEnd = end.getTime() - today;
+    if (msToEnd <= 0) return { status: "error", label: "Expired" };
+    if (msToStart > SOON_WINDOW_MS) return { status: "success", label: "Upcoming" };
+    if (msToStart > 0) return { status: "warning", label: "Starts soon" };
+    if (msToEnd <= SOON_WINDOW_MS) return { status: "warning", label: "Ends soon" };
+    return { status: "warning", label: "Active" };
   }
 
-  const msLeft = effectiveEnd.getTime() - now.getTime();
+  // Case: Start but no end
+  if (start) {
+    const msToStart = start.getTime() - today;
+    if (msToStart > SOON_WINDOW_MS) return { status: "success", label: "Upcoming" };
+    if (msToStart > 0) return { status: "warning", label: "Starts soon" };
+    return { status: "warning", label: "Started" };
+  }
 
-  if (msLeft <= 0) return "error";
-  if (msLeft <= WARNING_WINDOW_MS) return "warning";
-  return "success";
+  // Case: End but no start
+  if (end) {
+    const msToEnd = end.getTime() - today;
+    if (msToEnd <= 0) return { status: "error", label: "Expired" };
+    if (msToEnd <= SOON_WINDOW_MS) return { status: "warning", label: "Ends soon" };
+    return { status: "success", label: "Upcoming" };
+  }
+
+  // Case: No start or end.
+  return { status: "neutral", label: "Coming soon" };
 }

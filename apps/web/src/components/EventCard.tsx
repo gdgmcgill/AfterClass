@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Event } from "@/lib/event/event";
 import { checkIfExpired } from "@/lib/status/expiry";
 import { zineDisplay, zineMono } from "@/lib/fonts";
-import { ExpiryStamp, type StampStatus } from "@/components/ExpiryStamp";
+import { ExpiryStamp } from "@/components/ExpiryStamp";
 
 
 interface EventCardProps {
@@ -44,9 +44,7 @@ function formatPrice(price?: number): string | null {
 export function EventCard({event}: EventCardProps){
   const title = event.title?.trim() || "Untitled event"
   const price = formatPrice(event.price)
-  const status = checkIfExpired(event.startTime, event.endTime)
-  const stampStatus: StampStatus = !event.startTime && !event.endTime ? "neutral" : status
-  const statusLabel = { neutral: "Coming soon", success: "Active", warning: "Upcoming", error: "Expired" }[stampStatus]
+  const { status: stampStatus, label: statusLabel } = checkIfExpired(event.startTime, event.endTime)
 
   return (
     <Link

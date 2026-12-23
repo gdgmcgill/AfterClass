@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Promotion } from "@/lib/promotion/promotion";
 import { checkIfExpired } from "@/lib/status/expiry";
 import { zineDisplay, zineMono } from "@/lib/fonts";
-import { ExpiryStamp, type StampStatus } from "./ExpiryStamp";
+import { ExpiryStamp } from "./ExpiryStamp";
 
 interface PromotionCardProps {
   promotion: Promotion;
@@ -27,10 +27,7 @@ const timeFormat = new Intl.DateTimeFormat(LOCALE, {
 
 export function PromotionCard({ promotion }: PromotionCardProps) {
   const title = promotion.offerText?.trim() || "Untitled promotion";
-  const status = checkIfExpired(promotion.startDate, promotion.endDate);
-  const hasDates = Boolean(promotion.startDate || promotion.endDate);
-  const stampStatus: StampStatus = hasDates ? status : "neutral";
-  const statusLabel = { neutral: "Coming soon", success: "Active", warning: "Upcoming", error: "Expired" }[stampStatus];
+  const { status: stampStatus, label: statusLabel } = checkIfExpired(promotion.startDate, promotion.endDate);
   const restrictions = promotion.restrictions?.filter((r) => r.trim()) ?? [];
 
   return (

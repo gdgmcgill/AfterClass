@@ -7,8 +7,8 @@ export const sampleEvents: Event[] = [
 	{
 		id: "event-1",
 		title: "Community Meetup",
-		startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 2, now.getMinutes()),
-		endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, now.getHours() + 2, now.getMinutes()),
+		startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, now.getHours() + 2, now.getMinutes()),
+		endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2, now.getHours() + 2, now.getMinutes()),
 		price: 10.0,
 		place: samplePlaces[0]
 	},

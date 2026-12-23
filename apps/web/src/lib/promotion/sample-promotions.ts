@@ -24,5 +24,5 @@ export const samplePromotions: Promotion[] = [
 		startDate: new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1, now.getMinutes()),
 		restrictions: ["18+", "Id Required", "McGill Student"]
 	},
-	{ id: "promotion-4" },
+	{ id: "promotion-4", offerText: "Free Lettuce Wraps"},
 ];
