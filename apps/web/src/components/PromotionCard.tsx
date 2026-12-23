@@ -89,22 +89,28 @@ function Dates({ start, end }: { start?: Date; end?: Date }) {
     );
   }
 
-  // Missing start: 0:00 on the end day. Missing end: 23:59 on the start day.
-  const from = start ?? new Date(new Date(end!).setUTCHours(0, 0, 0, 0));
-  const to = end ?? new Date(new Date(start!).setUTCHours(23, 59, 0, 0));
-
   return (
     <dl className="flex flex-col gap-1.5">
-      <DateRow label="From" date={from} />
-      <DateRow label="To" date={to} />
+      <DateRow label="Start Time" date={start ?? "Start TBA"} />
+      <DateRow label="End Time" date={end ?? "End TBA"} />
     </dl>
   );
 }
 
-function DateRow({ label, date }: { label: string; date: Date }) {
+function DateRow({ label, date }: { label: string; date: Date | string }) {
+  // A missing date takes the whole row, label included ("Start TBA" instead of "From").
+  if (typeof date === "string") {
+    return (
+      <div>
+        <dt className="sr-only">{label}</dt>
+        <dd className="py-2 text-lg font-bold leading-tight">{date}</dd>
+      </div>
+    );
+  }
+
   return (
     <div className="flex">
-      <dt className={`${zineDisplay.className} flex w-16 shrink-0 items-center justify-center bg-[#070D1C] text-sm font-bold uppercase text-[#F3EEE3]`}>
+      <dt className={`${zineDisplay.className} flex w-30 shrink-0 items-center bg-[#070D1C] text-sm font-bold uppercase text-[#F3EEE3]`}>
         {label}
       </dt>
       <dd className="flex flex-1 flex-wrap items-baseline justify-between gap-x-3 px-3 py-2 text-lg font-bold leading-tight">

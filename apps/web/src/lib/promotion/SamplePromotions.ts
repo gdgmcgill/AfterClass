@@ -1,8 +1,6 @@
 import { samplePlaces } from "../place/sample-places";
 import { Promotion } from "./Promotion";
 
-const referenceDate = Date.UTC;
-
 export const samplePromotions: Promotion[] = [
 	{
 		id: "promotion-1",
