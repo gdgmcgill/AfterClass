@@ -1,12 +1,14 @@
 import { samplePlaces } from "../place/sample-places";
 import { Promotion } from "./Promotion";
 
+const now = new Date();
+
 export const samplePromotions: Promotion[] = [
 	{
 		id: "promotion-1",
 		offerText: "Spring Offer",
-		startDate: new Date("2026-12-04T01:00:00.000Z"),
-		endDate: new Date("2026-12-04T02:00:00.000Z"),
+		startDate: new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 2, now.getMinutes()),
+		endDate: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, now.getHours() + 2, now.getMinutes()),
 		place: samplePlaces[0]
 	},
 	{
@@ -19,8 +21,7 @@ export const samplePromotions: Promotion[] = [
 	{
 		id: "promotion-3",
 		offerText: "Member Benefit",
-		startDate: new Date("2026-04-27T00:00:00.000Z"),
-		endDate: new Date("2026-04-27T00:00:00.000Z"),
+		startDate: new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1, now.getMinutes()),
 		restrictions: ["18+", "Id Required", "McGill Student"]
 	},
 	{ id: "promotion-4" },

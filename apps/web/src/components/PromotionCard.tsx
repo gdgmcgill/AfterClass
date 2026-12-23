@@ -9,8 +9,8 @@ interface PromotionCardProps {
 }
 
 const LOCALE = "en-CA";
-// Times are shown exactly as stored (UTC), so "10:30Z" displays as 10:30 AM.
-const TIME_ZONE = "UTC";
+// Times are shown in Eastern time (Montreal), whatever timezone the server runs in.
+const TIME_ZONE = "America/Toronto";
 
 const dayFormat = new Intl.DateTimeFormat(LOCALE, {
   weekday: "short",
@@ -29,9 +29,8 @@ export function PromotionCard({ promotion }: PromotionCardProps) {
   const title = promotion.offerText?.trim() || "Untitled promotion";
   const status = checkIfExpired(promotion.startDate, promotion.endDate);
   const hasDates = Boolean(promotion.startDate || promotion.endDate);
-  // With no dates, "Ends soon" would be misleading, so say the promotion is still to come.
   const stampStatus: StampStatus = hasDates ? status : "neutral";
-  const statusLabel = { neutral: "Coming soon", success: "Active", warning: "Ends soon", error: "Expired" }[stampStatus];
+  const statusLabel = { neutral: "Coming soon", success: "Active", warning: "Upcoming", error: "Expired" }[stampStatus];
   const restrictions = promotion.restrictions?.filter((r) => r.trim()) ?? [];
 
   return (

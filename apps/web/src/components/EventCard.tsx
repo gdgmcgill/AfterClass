@@ -10,8 +10,8 @@ interface EventCardProps {
 }
 
 const LOCALE = "en-CA";
-// Times are shown exactly as stored (UTC), so "10:30Z" displays as 10:30 AM.
-const TIME_ZONE = "UTC";
+// Times are shown in Eastern time (Montreal), whatever timezone the server runs in.
+const TIME_ZONE = "America/Toronto";
 
 const dayFormat = new Intl.DateTimeFormat(LOCALE, {
   weekday: "short",
@@ -45,9 +45,8 @@ export function EventCard({event}: EventCardProps){
   const title = event.title?.trim() || "Untitled event"
   const price = formatPrice(event.price)
   const status = checkIfExpired(event.startTime, event.endTime)
-  // With no date, "Ends soon" would be misleading, so say the event is still to come.
   const stampStatus: StampStatus = !event.startTime && !event.endTime ? "neutral" : status
-  const statusLabel = { neutral: "Coming soon", success: "Upcoming", warning: "Ends soon", error: "Expired" }[stampStatus]
+  const statusLabel = { neutral: "Coming soon", success: "Active", warning: "Upcoming", error: "Expired" }[stampStatus]
 
   return (
     <Link

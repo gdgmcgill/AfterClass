@@ -1,12 +1,14 @@
 import { samplePlaces } from "../place/sample-places";
 import { Event } from "./Event";
 
+const now = new Date();
+
 export const sampleEvents: Event[] = [
 	{
 		id: "event-1",
 		title: "Community Meetup",
-		startTime: new Date("2027-02-01T10:30:00.000Z"),
-		endTime: new Date("2027-02-01T23:30:00.000Z"),
+		startTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 2, now.getMinutes()),
+		endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, now.getHours() + 2, now.getMinutes()),
 		price: 10.0,
 		place: samplePlaces[0]
 	},
@@ -20,7 +22,7 @@ export const sampleEvents: Event[] = [
 	{
 		id: "event-3",
 		title: "Open House",
-		endTime: new Date("2026-11-26T23:00:00.000Z"),
+		endTime: new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1, now.getMinutes()),
 	},
 	{ id: "event-4" },
 ];
